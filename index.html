@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>终末地武器基质攻略站</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">ENDFIELD</div>
+        <div class="nav-items">
+            <button class="nav-btn" onclick="switchView('view-3d')">三维视图</button>
+            <button class="nav-btn" onclick="switchView('view-list')">武器和淤积点</button>
+            <button class="nav-btn active" onclick="switchView('view-tags')">查询基质</button>
+        </div>
+    </nav>
+
+    <main id="main-container">
+
+        <div id="view-3d" class="view-section">
+            <div class="sidebar-left">
+                <div class="panel-top">
+                    <h3>能量淤积点 (多选)</h3>
+                    <div id="v3d-point-list" class="scroll-list"></div>
+                </div>
+                <div class="panel-bottom">
+                    <h3>武器详情</h3>
+                    <div id="v3d-weapon-detail" class="detail-box">
+                        <p class="placeholder">点击图表中标签查看详情</p>
+                    </div>
+                </div>
+            </div>
+            <div class="main-right">
+                <div id="plotly-chart"></div>
+            </div>
+        </div>
+
+        <div id="view-list" class="view-section">
+            <div class="grid-layout-list">
+                <div class="area-weapon-list">
+                    <h3>武器列表 (多选)</h3>
+                    <button id="vl-clear-weapons">清除所有选择</button>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>武器类型:</label>
+                            <select id="vl-type-filter" onchange="ViewList.updateFilters()">
+                                <option value="">全部</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>星级/排序:</label>
+                            <select id="vl-priority-filter" onchange="ViewList.updateFilters()">
+                                <option value="">无</option>
+                                <option value="asc">升序</option>
+                                <option value="desc">降序</option>
+                                <option value="1">1星</option>
+                                <option value="2">2星</option>
+                                <option value="3">3星</option>
+                                <option value="4">4星</option>
+                                <option value="5">5星</option>
+                                <option value="6">6星</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>显示方式:</label>
+                            <select id="vl-display-mode" onchange="ViewList.updateDisplayMode()">
+                                <option value="grid-large">大图标</option>
+                                <option value="grid-medium">中图标</option>
+                                <option value="grid-small">小图标</option>
+                                <option value="list">列表式</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="vl-weapon-list" class="scroll-list"></div>
+                </div>
+                <div class="area-center">
+                    <div class="center-top">
+                        <h3>选中的武器信息</h3>
+                        <div id="vl-weapon-info" class="info-display"></div>
+                    </div>
+                    <div class="center-bottom">
+                        <h3>选中的淤积点信息</h3>
+                        <div id="vl-point-info" class="info-display"></div>
+                    </div>
+                </div>
+                <div class="area-point-list">
+                    <h3>能量淤积点 (单选)</h3>
+                    <div id="vl-point-list" class="scroll-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-tags" class="view-section active">
+            <div class="tags-header">
+                <div class="tag-group">
+                    <h4>基础属性 (I) - 单选</h4>
+                    <div id="vt-tags-base" class="tag-container"></div>
+                </div>
+                <div class="tag-group">
+                    <h4>附加属性 (II) - 单选</h4>
+                    <div id="vt-tags-append" class="tag-container"></div>
+                </div>
+                <div class="tag-group">
+                    <h4>技能属性 (III) - 单选</h4>
+                    <div id="vt-tags-skill" class="tag-container"></div>
+                </div>
+            </div>
+            <div class="tags-content">
+                <div class="half-panel">
+                    <h3>武器匹配结果</h3>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>武器类型:</label>
+                            <select id="vt-type-filter" onchange="ViewTags.updateFilters()">
+                                <option value="">全部</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>星级/排序:</label>
+                            <select id="vt-priority-filter" onchange="ViewTags.updateFilters()">
+                                <option value="">无</option>
+                                <option value="asc">升序</option>
+                                <option value="desc">降序</option>
+                                <option value="1">1星</option>
+                                <option value="2">2星</option>
+                                <option value="3">3星</option>
+                                <option value="4">4星</option>
+                                <option value="5">5星</option>
+                                <option value="6">6星</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>显示方式:</label>
+                            <select id="vt-display-mode" onchange="ViewTags.updateDisplayMode()">
+                                <option value="grid-large">大图标</option>
+                                <option value="grid-medium">中图标</option>
+                                <option value="grid-small">小图标</option>
+                                <option value="list">列表式</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="vt-weapon-result" class="result-list"></div>
+                </div>
+                <div class="half-panel">
+                    <h3>淤积点匹配结果</h3>
+                    <div id="vt-point-result" class="result-list"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

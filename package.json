@@ -1,0 +1,30 @@
+{
+    "name": "my-app",
+    "version": "1.0.0",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder"
+    },
+    "devDependencies": {
+        "electron": "^40.1.0",
+        "electron-builder": "26.7.0"
+    },
+    "build": {
+        "asar": true,
+        "appId": "com.company.app",
+        "productName": "My App",
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "**/*",
+            "!node_modules"
+        ]
+    },
+    "description": "weapon\r ├─ data.json\r ├─ version.json\r ├─ image\r │  ├─ J.E.T..png\r │  ├─ ......\r │  └─ 黯色火炬.png\r ├─ index.html\r ├─ script.js\r └─ style.css",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs"
+}
